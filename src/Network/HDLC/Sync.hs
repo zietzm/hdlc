@@ -79,6 +79,6 @@ deframeAllU =
     let go (Finished f rest)
             | V.null rest = [f]
             | otherwise = f : deframeAllU rest
-        go (CollectFrame cs) = cs []
+        go (CollectFrame cs) = [V.concat (cs [])]
         go _ = []
     in go . startDeframer
